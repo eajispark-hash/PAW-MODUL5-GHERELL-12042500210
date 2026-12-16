@@ -4,10 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\Anggota;
 use App\Models\Buku;
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,12 +16,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Akun Admin Perpustakaan
-        User::create([
-            'name' => 'Admin Perpustakaan',
-            'email' => 'admin@perpustakaan.com',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
+        // 1. Panggil AdminSeeder (membuat admin@telkomlibrary.ac.id & mahasiswa@telkomlibrary.ac.id)
+        $this->call([
+            AdminSeeder::class,
         ]);
 
         // 2. Data Awal Buku
